@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>What's Built</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,650&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      a { min-height: 2rem; }
+
+      :root {
+        --bg: #f7f4ee;
+        --surface: #fffdf8;
+        --ink: #1d1a15;
+        --ink-soft: #4c463c;
+        --line: #ddd5c6;
+        --accent: #9a3b12;
+        --accent-ink: #7c2d0d;
+        --live: #1e6b34;
+        --live-bg: #e2efe2;
+        --built: #20536e;
+        --built-bg: #e0ebf1;
+        --paper: #8a5a12;
+        --paper-bg: #f6ecd4;
+        --chip-ink: #1d1a15;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #16140f;
+          --surface: #201d16;
+          --ink: #f0ead9;
+          --ink-soft: #c9c0ab;
+          --line: #3a352a;
+          --accent: #e08a4e;
+          --accent-ink: #eda76e;
+          --live: #8fd79e;
+          --live-bg: #1e3323;
+          --built: #9cc8de;
+          --built-bg: #1d303c;
+          --paper: #eec987;
+          --paper-bg: #38300f;
+          --chip-ink: #16140f;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 72px; }
+
+      /* ---------- Intro ---------- */
+      .intro { padding: 52px 0 8px; }
+      .intro h1 {
+        font-family: "Newsreader", Georgia, serif;
+        font-weight: 650;
+        font-size: clamp(34px, 6vw, 52px);
+        line-height: 1.08;
+        letter-spacing: -0.01em;
+        margin: 0 0 14px;
+        max-width: 16em;
+      }
+      .intro p {
+        font-size: 19px;
+        color: var(--ink-soft);
+        margin: 0;
+        max-width: 38em;
+      }
+      .intro p strong { color: var(--ink); font-weight: 600; }
+
+      .legend {
+        display: flex; flex-wrap: wrap; gap: 8px 22px;
+        margin: 26px 0 6px; padding: 14px 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        font-size: 14.5px; color: var(--ink-soft);
+      }
+      .legend span { display: inline-flex; align-items: center; gap: 8px; }
+      .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+      .dot.live { background: var(--live); }
+      .dot.built { background: var(--built); }
+      .dot.paper { background: var(--paper); }
+
+      /* ---------- Project list ---------- */
+      .project {
+        padding: 34px 0 30px;
+        border-bottom: 1px solid var(--line);
+      }
+      .project:last-of-type { border-bottom: none; }
+      .p-head {
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 14px;
+        margin-bottom: 6px;
+      }
+      .p-num {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 14px; font-weight: 600;
+        color: var(--accent);
+      }
+      .project h2 {
+        font-family: "Newsreader", Georgia, serif;
+        font-weight: 650;
+        font-size: clamp(25px, 4vw, 32px);
+        line-height: 1.15;
+        margin: 0;
+      }
+      .status {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px; font-weight: 600;
+        letter-spacing: 0.04em; text-transform: uppercase;
+        padding: 4px 10px; border-radius: 999px;
+        color: var(--chip-ink);
+        white-space: nowrap;
+      }
+      @media (prefers-color-scheme: light) { .status { color: #fff; } }
+      .status.live { background: var(--live); }
+      .status.built { background: var(--built); }
+      .status.paper { background: var(--paper); }
+      @media (prefers-color-scheme: dark) {
+        .status.live { background: var(--live-bg); color: var(--live); }
+        .status.built { background: var(--built-bg); color: var(--built); }
+        .status.paper { background: var(--paper-bg); color: var(--paper); }
+      }
+
+      .plain {
+        font-size: 18.5px; margin: 8px 0 0; max-width: 40em;
+      }
+      .does {
+        list-style: none; margin: 16px 0 0; padding: 0;
+        display: grid; gap: 8px;
+      }
+      .does li {
+        position: relative; padding-left: 22px;
+        color: var(--ink-soft); max-width: 42em;
+      }
+      .does li::before {
+        content: ""; position: absolute; left: 2px; top: 10px;
+        width: 7px; height: 7px; border-radius: 2px;
+        background: var(--accent);
+      }
+      .does li strong { color: var(--ink); font-weight: 600; }
+
+      .fact-row {
+        display: flex; flex-wrap: wrap; gap: 8px;
+        margin-top: 18px;
+      }
+      .fact {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13.5px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        border-radius: 6px;
+        padding: 6px 11px;
+        color: var(--ink-soft);
+      }
+      .fact b { color: var(--ink); font-weight: 600; }
+
+      .visit {
+        display: inline-flex; align-items: center; gap: 7px;
+        margin-top: 18px;
+        font-weight: 600; font-size: 16.5px;
+        color: var(--accent-ink);
+        text-decoration: none;
+        border-bottom: 2px solid var(--accent);
+        padding-bottom: 2px;
+      }
+      .visit:hover { opacity: 0.8; }
+      .visit .arr { font-family: "IBM Plex Mono", monospace; }
+
+      /* ---------- Path strip ---------- */
+      .path {
+        margin-top: 44px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 26px 24px 22px;
+      }
+      .path h2 {
+        font-family: "Newsreader", Georgia, serif;
+        font-weight: 650; font-size: 24px; margin: 0 0 6px;
+      }
+      .path > p { color: var(--ink-soft); margin: 0 0 18px; max-width: 42em; }
+      .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+      .steps li {
+        display: flex; gap: 14px; align-items: baseline;
+        padding: 11px 0;
+        border-top: 1px dashed var(--line);
+      }
+      .steps li:first-child { border-top: none; padding-top: 2px; }
+      .steps .mark {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px; font-weight: 600;
+        letter-spacing: 0.04em; text-transform: uppercase;
+        flex: none; width: 118px;
+        color: var(--accent-ink);
+      }
+      .steps .what { color: var(--ink-soft); }
+      .steps .what strong { color: var(--ink); font-weight: 600; }
+
+      footer {
+        margin-top: 40px; padding-top: 20px;
+        border-top: 1px solid var(--line);
+        color: var(--ink-soft); font-size: 15px;
+      }
+      footer a { color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+      footer a:hover { text-decoration: underline; }
+
+      @media (max-width: 560px) {
+        .intro { padding-top: 36px; }
+        .steps li { flex-direction: column; gap: 2px; }
+        .steps .mark { width: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="intro">
+        <h1>What's built — the actual work, in plain words.</h1>
+        <p>Not a title and a contact form. Below is what Al has <strong>designed, built, and put to work</strong> — on the plant floor, on the road, and in the cloud. Each item says what it is, what it does, and whether it's running today.</p>
+        <div class="legend" aria-label="How to read the status labels">
+          <span><span class="dot live"></span><strong>Live</strong>&nbsp;— running right now</span>
+          <span><span class="dot built"></span><strong>Built</strong>&nbsp;— finished and used</span>
+          <span><span class="dot paper"></span><strong>On paper</strong>&nbsp;— designed, not built yet</span>
+        </div>
+      </header>
+
+      <main>
+
+        <section class="project">
+          <div class="p-head">
+            <span class="p-num">01</span>
+            <h2>The Load Calculator</h2>
+            <span class="status live">Live</span>
+          </div>
+          <p class="plain">A working tool that figures out loads — how much fits, how it moves, what it takes to process and deliver it. It grew out of real plant and freight work, not a classroom exercise.</p>
+          <ul class="does">
+            <li><strong>One engine, two jobs.</strong> The same calculator runs a <strong>Processing</strong> side (what a job takes to produce) and a <strong>Delivery</strong> side (what it takes to move it).</li>
+            <li><strong>Change the numbers, get a new answer.</strong> Quantities, weights, and timing are all adjustable — it recalculates instead of giving one fixed answer.</li>
+            <li><strong>Anyone can open it.</strong> It runs as a website on Microsoft Azure, so it works from a browser with nothing to install.</li>
+          </ul>
+          <div class="fact-row">
+            <span class="fact">Runs on <b>Azure Static Web Apps</b></span>
+            <span class="fact">Cost to run <b>$0 — free tier</b></span>
+            <span class="fact">Born from <b>plant &amp; freight work</b></span>
+          </div>
+        </section>
+
+        <section class="project">
+          <div class="p-head">
+            <span class="p-num">02</span>
+            <h2>Machine &amp; Downtime Dashboard</h2>
+            <span class="status built">Built</span>
+          </div>
+          <p class="plain">Built at Cenveo, a working print plant, to answer the questions a shift actually asks: which machines are producing, which are stopped, and where the time is going.</p>
+          <ul class="does">
+            <li><strong>Downtime, made visible.</strong> Tracks when machines stop and why, so lost time stops being a guess.</li>
+            <li><strong>Machines side by side.</strong> Benchmarks equipment against each other — throughput, output, and where the bottlenecks sit.</li>
+            <li><strong>Reports people can act on.</strong> The output is a plain read on production, used to decide what to fix first.</li>
+          </ul>
+          <div class="fact-row">
+            <span class="fact">Built at <b>Cenveo</b></span>
+            <span class="fact">Tracks <b>downtime · throughput · bottlenecks</b></span>
+          </div>
+        </section>
+
+        <section class="project">
+          <div class="p-head">
+            <span class="p-num">03</span>
+            <h2>webuild262.com</h2>
+            <span class="status live">Live</span>
+          </div>
+          <p class="plain">Al's own website — cloud architecture and automation work, presented under his own name and domain.</p>
+          <ul class="does">
+            <li><strong>Live and public</strong> at webuild262.com, and linked from his LinkedIn profile.</li>
+            <li><strong>His domain, his name on it</strong> — Webuild262, cloud architecture &amp; automation.</li>
+          </ul>
+          <a class="visit" href="https://webuild262.com" target="_blank" rel="noopener">Visit webuild262.com <span class="arr">→</span></a>
+        </section>
+
+        <section class="project">
+          <div class="p-head">
+            <span class="p-num">04</span>
+            <h2>The Azure Cloud Setup</h2>
+            <span class="status live">Live</span>
+          </div>
+          <p class="plain">A real cloud environment, stood up and running in Microsoft Azure — the Load Calculator runs here. (The webuild262.com site itself is served through Cloudflare, not Azure.)</p>
+          <ul class="does">
+            <li><strong>A database that's actually running.</strong> A Cosmos DB database holding live data in East US 2, with a second copy kept in Central US so one region going down doesn't take the data with it.</li>
+            <li><strong>Spending kept on a leash.</strong> A monthly budget with automatic email alerts at 80% and 100%, so costs can't quietly run away.</li>
+            <li><strong>A network design, drawn like a real one.</strong> The portfolio design splits a virtual network into subnets, with security rules that control which parts can talk to which — grouped by job, not by long lists of addresses. Drawn and documented; it deploys when a workload needs it.</li>
+          </ul>
+          <div class="fact-row">
+            <span class="fact">Database <b>Cosmos DB · East US 2 + Central US</b></span>
+            <span class="fact">Budget alerts <b>80% / 100%</b></span>
+            <span class="fact">Funded by <b>Microsoft for Startups credit</b></span>
+          </div>
+        </section>
+
+        <section class="project">
+          <div class="p-head">
+            <span class="p-num">05</span>
+            <h2>Shop-Floor Analytics for Flex Plants</h2>
+            <span class="status paper">On paper</span>
+          </div>
+          <p class="plain">A full design — drawn up, not yet built — for small and mid-size manufacturing and print plants that run Flex as their main system.</p>
+          <ul class="does">
+            <li><strong>Flex stays in charge.</strong> The design adds to Flex instead of replacing it — no ripping out the system the plant already runs on.</li>
+            <li><strong>Operators get a voice in the record.</strong> A simple way to capture why a machine stopped and what happened at shift handover — the part paper and memory lose today.</li>
+            <li><strong>Patterns across shifts.</strong> Analytics that compare shifts and days, so the same problem stopping three different crews finally shows up as one problem.</li>
+          </ul>
+          <div class="fact-row">
+            <span class="fact">Status <b>blueprint drafted, not provisioned</b></span>
+            <span class="fact">Built for <b>manufacturing &amp; print/packaging plants</b></span>
+          </div>
+        </section>
+
+        <section class="path">
+          <h2>The path behind it</h2>
+          <p>None of this appeared at once. It's a working career plus a study path, each step finished before the next started.</p>
+          <ol class="steps">
+            <li>
+              <span class="mark">Done</span>
+              <span class="what"><strong>Google Data Analytics &amp; Project Management</strong> — the foundation courses.</span>
+            </li>
+            <li>
+              <span class="mark">Done</span>
+              <span class="what"><strong>AZ-900</strong> — Microsoft Azure Fundamentals certification, held.</span>
+            </li>
+            <li>
+              <span class="mark">Done</span>
+              <span class="what"><strong>MD-102 training</strong> — endpoint administration training, completed.</span>
+            </li>
+            <li>
+              <span class="mark">In progress</span>
+              <span class="what"><strong>AZ-104</strong> — Azure Administrator, currently studying.</span>
+            </li>
+          </ol>
+        </section>
+
+      </main>
+
+      <footer>
+        Everything above is stated the way it stands: live means running today, built means finished and used, on paper means designed and not yet built. The work itself is at <a href="https://webuild262.com" target="_blank" rel="noopener">webuild262.com</a>.
+      </footer>
+
+    </div>
+  </body>
+</html>
